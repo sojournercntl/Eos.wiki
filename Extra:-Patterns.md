@@ -114,6 +114,7 @@ public class Client : EosCoreClient, ISubject
                 o.Update(packet);
             }
         }
+    }
 ```
 
 ### Factory
