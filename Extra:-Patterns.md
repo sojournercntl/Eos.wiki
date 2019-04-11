@@ -28,6 +28,8 @@ It is used to create new objects. In this example the factory is creating PushNo
 
 ### MVC
 
+![Image](https://github.com/sojournercntl/Eos/raw/master/Images/LighthouseServerExample.PNG)
+
 The model-view-controller pattern is used in the WPF Lighthouse Client.
 
 The Lighthouse Example Client, uses the MVC pattern, to make exchangeable layers.
