@@ -6,6 +6,41 @@ The singleton pattern has been built into the `LighthouseClient` and the `Lighth
 
 This pattern ensures that the process only has one single instance of a class running. By doing this, we can ensure only one client/server is running.
 
+##### Example
+
+```csharp
+public class Server: EosCoreServer
+    {
+        private static Server _instance = null;
+        private static readonly object padlock = new object();
+
+        private const int _portTcp = 5022;
+        private const int _portUdp = 5023;
+        private Timer _timer;
+
+        public static Server Instance
+        {
+            get
+            {
+                lock (padlock)
+                {
+                    if(_instance == null)
+                        _instance = new Server();
+                    return _instance;
+                }
+            }
+        }
+
+        private Server()
+        {
+            base.Start(_portUdp,1000*20,1000,IPTool.GetLocalIPAddress(),_portTcp);
+            _timer = new Timer(SendSignal, "LIGHTHOUSE", 0, 1000);
+        }
+
+        //... more code....
+    }
+```
+
 ### Proxy
 
 The proxy pattern is used in the *Reactor Framework* (Reactor.dll) itself.
