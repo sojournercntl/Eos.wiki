@@ -20,5 +20,11 @@ public override void OnCrashedEvent() {} // <-- Crash (Client/Server)
 public override void OnDisconnectedEvent() {} // <-- Server closed connection
 
 // Methods that handle TCP Packets
-
+public override void OnPacketReceivedEvent(byte[] data)
+{
+      // Work with the ReactorPacket here --> Then call...
+      base.OnPacketReceivedEvent(data);
+}
 ```
+
+By overriding the `HandlePushMessage` method, you can define your custom behavior.
