@@ -22,13 +22,15 @@ The subject is the Lighthouse Client which notifies all the subscribers, one a n
 
 ### Factory
 
+![Image](https://github.com/sojournercntl/Eos/raw/master/Images/LighthouseServerExample.PNG)
+
 The factory pattern is implemented in the `Lighthouse Server`.
 
 It is used to create new objects. In this example the factory is creating PushNotification Packets. The only packets currently created are Timestamp Packets, but you can extend it and create more.
 
 ### MVC
 
-![Image](https://github.com/sojournercntl/Eos/raw/master/Images/LighthouseServerExample.PNG)
+![Image](https://github.com/sojournercntl/Eos/raw/master/Images/LighthouseClientExample.PNG)
 
 The model-view-controller pattern is used in the WPF Lighthouse Client.
 
