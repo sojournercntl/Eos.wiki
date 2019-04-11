@@ -4,22 +4,38 @@ The following patterns have been built in the Lighthouse Client and the Lighthou
 
 The singleton pattern has been built into the `LighthouseClient` and the `LighthouseServer`.
 
+This pattern ensures that the process only has one single instance of a class running. By doing this, we can ensure only one client/server is running.
+
 ### Proxy
 
 The proxy pattern is used in the *Reactor Framework* (Reactor.dll) itself.
+
+The proxy pattern is a new layer, that hides complex functionality and hides functionality. It is used to hide the Reactor Framework Server functionality and still provide control over different aspects of the service.
 
 ### Observer
 
 The observer pattern is implemented in the `Lighthouse Client`.
 
+The observer pattern provides functionality to listen to 'events' and subscribe to them. In Eos we use c# events and a custom observer pattern in the client.
+
+The subject is the Lighthouse Client which notifies all the subscribers, one a new push message comes in.
+
 ### Factory
 
-The factory pattern is implemented in the `Lighthouse Server`
+The factory pattern is implemented in the `Lighthouse Server`.
+
+It is used to create new objects. In this example the factory is creating PushNotification Packets. The only packets currently created are Timestamp Packets, but you can extend it and create more.
 
 ### MVC
 
 The model-view-controller pattern is used in the WPF Lighthouse Client.
 
+The Lighthouse Example Client, uses the MVC pattern, to make exchangeable layers.
+
 ### Command Pattern
 
-Undo/Redo functionality for Visualizing ingoing push notifications
+Undo/Redo functionality for Visualizing ingoing push notifications.
+
+The command pattern is used to create undo/redo functionality. By doing this, the user can click the undo button and undo the last received message (remove it from the UI) or redo it and place it in the UI again.
+
+The different commands can also be extended.
