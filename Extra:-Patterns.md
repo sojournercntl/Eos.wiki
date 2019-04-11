@@ -125,6 +125,33 @@ The factory pattern is implemented in the `Lighthouse Server`.
 
 It is used to create new objects. In this example the factory is creating PushNotification Packets. The only packets currently created are Timestamp Packets, but you can extend it and create more.
 
+```csharp
+public interface INotification
+    {
+
+        NotificationType Type { get; set; }
+        string Message { get; set; }
+
+        EosPacket CreatePacket();
+    }
+
+    public class TimeNotification : INotification
+    {
+        public NotificationType Type { get; set; }
+        public string Message { get; set; }
+
+        public EosPacket CreatePacket()
+        {
+            EosPacket p = new EosPacket();
+            p.Type = EosPacketType.Message;
+            p.Data.Add(Encoding.Unicode.GetBytes(Message));
+            return p;
+        }
+    }
+
+
+```
+
 ### MVC
 
 ![Image](https://github.com/sojournercntl/Eos/raw/master/Images/LighthouseClientExample.PNG)
@@ -140,3 +167,79 @@ Undo/Redo functionality for Visualizing ingoing push notifications.
 The command pattern is used to create undo/redo functionality. By doing this, the user can click the undo button and undo the last received message (remove it from the UI) or redo it and place it in the UI again.
 
 The different commands can also be extended.
+
+```csharp
+public class CommandManager
+    {
+        private List<ICommand> undoStack = new List<ICommand>();
+        private List<ICommand> redoStack = new List<ICommand>();
+
+        private LighthouseController controller;
+
+        public CommandManager(LighthouseController cntl)
+        {
+            controller = cntl;
+        }
+
+        public void AddMessage(string message)
+        {
+            controller.mw.Dispatcher.Invoke(new Action(() =>
+            {
+                VisualNotification vn = new VisualNotification();
+                vn.lbl_message.Content = message;
+                MessageVisualize m = new MessageVisualize(vn, controller.mw);
+                undoStack.Add(m);
+            }));
+        }
+
+        public void Undo()
+        {
+            ICommand com = undoStack[undoStack.Count - 1];
+            com.Undo();
+            undoStack.Remove(com);
+            redoStack.Add(com);
+        }
+
+        public void Redo()
+        {
+            ICommand com = redoStack[redoStack.Count - 1];
+            com.Redo();
+            redoStack.Remove(com);
+            undoStack.Add(com);
+        }
+
+    }
+
+
+    public interface ICommand
+    {
+        void Undo();
+
+        void Redo();
+
+    }
+
+    public class MessageVisualize : ICommand
+    {
+        private MainWindow mw;
+        private VisualNotification vn;
+
+        public MessageVisualize(VisualNotification v, MainWindow m)
+        {
+            mw = m;
+            vn = v;
+            mw.stack_messages.Children.Add(vn);
+        }
+
+        public void Undo()
+        {
+            mw.stack_messages.Children.Remove(vn);
+        }
+
+        public void Redo()
+        {
+            mw.stack_messages.Children.Add(vn);
+        }
+    }
+
+```
