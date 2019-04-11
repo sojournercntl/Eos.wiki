@@ -41,6 +41,15 @@ public class Server: EosCoreServer
     }
 ```
 
+### Strategy
+
+The strategy pattern provides different methods of achieving the same task. In the EosExampleServer it is used to create a send strategy:
+
+```csharp
+ISendStrategy strategy = new ConcreteDefaultSender();
+strategy.SendPacket(notification.CreatePacket(),this,username);
+```
+
 ### Proxy
 
 The proxy pattern is used in the *Reactor Framework* (Reactor.dll) itself.
@@ -54,6 +63,58 @@ The observer pattern is implemented in the `Lighthouse Client`.
 The observer pattern provides functionality to listen to 'events' and subscribe to them. In Eos we use c# events and a custom observer pattern in the client.
 
 The subject is the Lighthouse Client which notifies all the subscribers, one a new push message comes in.
+
+##### Example
+
+```csharp
+public interface IObserver
+{
+    void Update(EosPacket packet);
+}
+```
+
+```csharp
+public interface ISubject
+{
+    void Attach(IObserver observer);
+
+    void Detach(IObserver observer);
+
+    void Notify(EosPacket packet);
+
+}
+```
+
+```csharp
+public class LighthouseController : IObserver
+{
+    // ... code
+}
+```
+
+```csharp
+public class Client : EosCoreClient, ISubject
+    {
+        private List<IObserver> _observers = new List<IObserver>();
+
+        public void Attach(IObserver observer)
+        {
+            _observers.Add(observer);
+        }
+
+        public void Detach(IObserver observer)
+        {
+            _observers.Remove(observer);
+        }
+
+        public void Notify(EosPacket packet)
+        {
+            foreach (var o in _observers)
+            {
+                o.Update(packet);
+            }
+        }
+```
 
 ### Factory
 
