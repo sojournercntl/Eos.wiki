@@ -26,5 +26,6 @@ public override void OnPacketReceivedEvent(byte[] data)
       base.OnPacketReceivedEvent(data);
 }
 ```
-
 By overriding the `HandlePushMessage` method, you can define your custom behavior.
+3. Start the client
+To start the client, call the start method with the required parameters. (Useridentification, ACCESS KEY, _portUDP, _portTCP, IP/Hostname)
